@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Recommender Shop</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 0; background:#f7f7f7; }
+    header { background:#0b57d0; color:white; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; }
+    header a.logo { color:white; text-decoration:none; font-weight:700; font-size:1.2rem; }
+    nav a { color:white; margin-left:14px; text-decoration:none; }
+    main { padding:20px; max-width:1100px; margin:0 auto; }
+    footer { text-align:center; padding:12px; color:#666; margin-top:30px; }
+    .flash { background:#ffe4b5; color:#333; padding:10px; border-radius:4px; margin-bottom:12px; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">AI Shop</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/admin">Admin</a>
+      <a href="/login">Login</a>
+      <a href="/signup">Signup</a>
+      <a href="/logout">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    {% if message %}
+      <div class="flash">{{ message }}</div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    Built with FastAPI • TF-IDF recommendations • SQLite
+  </footer>
+</body>
+</html>
